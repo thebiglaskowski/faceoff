@@ -90,6 +90,10 @@ build-backend = "hatchling.build"
 # ponytail: gradio<=6.31.0 caps pillow<13; upstream lifted it in gradio PR #14034
 # (merged 2026-11-02, unreleased). Drop this override once a gradio release allows 13.
 override-dependencies = ["pillow>=13.0.0,<14.0"]
+# Transitive via codeformer-pip -> gdown -> beautifulsoup4 (soupsieve>=1.6.1, no ceiling).
+# 2.10 closes only CVE-2026-126192. The two high findings (CVE-2026-126190,
+# CVE-2026-126191) and CVE-2026-126193 stay open until 4.0. 4.x needs Python >=3.11.5.
+constraint-dependencies = ["soupsieve>=4.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["core", "processing", "ui", "utils"]
